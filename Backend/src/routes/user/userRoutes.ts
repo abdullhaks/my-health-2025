@@ -17,7 +17,8 @@ import IUserBlogController from "../../controllers/user/interfaces/IUserBlogCont
 import IUserDashboardController from "../../controllers/user/interfaces/IUserDashboardController";
 import IUserPrescriptionController from "../../controllers/user/interfaces/IUserPrescriptionController";
 import IUserTransactionController from "../../controllers/user/interfaces/IUserTransactionController";
-import IUserHealthStatusController from "../../controllers/user/interfaces/IUserHealthStatusController";
+import IAiInsightController from "../../controllers/common/interfaces/IAiInsightController";
+import { aiInsightRateLimit } from "../../middlewares/common/aiInsightRateLimit";
 
 const userRoutes = Router();
 
@@ -36,7 +37,7 @@ const blogCtrl = container.get<IUserBlogController>("IUserBlogController");
 const dashboardCtrl = container.get<IUserDashboardController>("IUserDashboardController");
 const prescriptionCtrl = container.get<IUserPrescriptionController>("IUserPrescriptionController");
 const transactionCtrl = container.get<IUserTransactionController>("IUserTransactionController");
-const healthStatusCtrl = container.get<IUserHealthStatusController>("IUserHealthStatusController");
+const aiInsightCtrl = container.get<IAiInsightController>("IAiInsightController");
 
 
 
@@ -159,8 +160,13 @@ userRoutes.get("/activeBooking",verifyAccessTokenMidleware("user"),(req,res)=>ap
 
 userRoutes.get("/getTransactions",verifyAccessTokenMidleware("user"),(req,res)=>transactionCtrl.getTransactions(req,res));
 
-userRoutes.post("/healthStatus",verifyAccessTokenMidleware("user"),(req,res)=>healthStatusCtrl.checkHealthStatus(req,res));
+userRoutes.post(
+  "/healthStatus",
+  verifyAccessTokenMidleware("user"),
+  aiInsightRateLimit,
+  (req, res, next) => aiInsightCtrl.generateUserHealthInsight(req, res, next)
+);
 
 
 
-export default userRoutes; 
+export default userRoutes;

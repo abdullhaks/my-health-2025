@@ -1,6 +1,26 @@
 import { CookieOptions } from "express";
 
 /**
+ * Resolves the cookie domain safely for both local and production environments.
+ */
+const resolveCookieDomain = (): string | undefined => {
+  let domain = process.env.COOKIE_DOMAIN || (process.env as any)["COOKIE_DOMAIN-"] || "";
+  domain = domain.trim();
+
+  // If running locally, empty, or localhost, do NOT set domain attribute (browser will bind to host)
+  if (!domain || domain === "localhost" || domain.includes("localhost")) {
+    return undefined;
+  }
+
+  // Prepend leading dot if not already present for cross-subdomain sharing (.myhealthcarelive.in)
+  if (!domain.startsWith(".")) {
+    domain = `.${domain}`;
+  }
+
+  return domain;
+};
+
+/**
  * Standardized cookie options for production and cross-site/subdomain auth.
  */
 export const getCookieOptions = (maxAge?: number): CookieOptions => {
@@ -8,6 +28,8 @@ export const getCookieOptions = (maxAge?: number): CookieOptions => {
   const sameSiteEnv = process.env.COOKIE_SAME_SITE?.toLowerCase();
   const sameSite: "none" | "lax" | "strict" =
     sameSiteEnv === "lax" || sameSiteEnv === "strict" ? sameSiteEnv : "none";
+
+  const domain = resolveCookieDomain();
 
   const options: CookieOptions = {
     httpOnly: true,
@@ -17,10 +39,8 @@ export const getCookieOptions = (maxAge?: number): CookieOptions => {
     path: "/",
   };
 
-  // Optional custom cookie domain (e.g., '.myhealthcarelive.in')
-  // Note: Only set when backend and frontend share a common root domain.
-  if (process.env.COOKIE_DOMAIN) {
-    options.domain = process.env.COOKIE_DOMAIN;
+  if (domain) {
+    options.domain = domain;
   }
 
   // Partitioned cookies (CHIPS) support for modern browsers
@@ -40,6 +60,8 @@ export const getClearCookieOptions = (): CookieOptions => {
   const sameSite: "none" | "lax" | "strict" =
     sameSiteEnv === "lax" || sameSiteEnv === "strict" ? sameSiteEnv : "none";
 
+  const domain = resolveCookieDomain();
+
   const options: CookieOptions = {
     httpOnly: true,
     secure: process.env.COOKIE_SECURE !== "false",
@@ -47,8 +69,8 @@ export const getClearCookieOptions = (): CookieOptions => {
     path: "/",
   };
 
-  if (process.env.COOKIE_DOMAIN) {
-    options.domain = process.env.COOKIE_DOMAIN;
+  if (domain) {
+    options.domain = domain;
   }
 
   if (options.secure && (process.env.COOKIE_PARTITIONED === "true" || (process.env.NODE_ENV === "production" && options.sameSite === "none"))) {

@@ -23,6 +23,7 @@ export enum HttpStatusCode {
     NOT_FOUND = 404,
     METHOD_NOT_ALLOWED = 405,
     CONFLICT = 409,
+    TOO_MANY_REQUESTS = 429,
     
     // Server error responses (500–599)
     INTERNAL_SERVER_ERROR = 500,
@@ -31,4 +32,4 @@ export enum HttpStatusCode {
     SERVICE_UNAVAILABLE = 503,
     GATEWAY_TIMEOUT = 504,
   }
-  
+

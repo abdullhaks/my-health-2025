@@ -20,6 +20,8 @@ import IDoctorDashboardController from "../../controllers/doctor/interfaces/IDoc
 import IDoctorPayoutController from "../../controllers/doctor/interfaces/IDoctorPayoutController";
 import INotificationController from "../../controllers/common/interfaces/INotificationController";
 import IDoctorTransactionController from "../../controllers/doctor/interfaces/IDoctorTransactionController";
+import IAiInsightController from "../../controllers/common/interfaces/IAiInsightController";
+import { aiInsightRateLimit } from "../../middlewares/common/aiInsightRateLimit";
 
 
 
@@ -42,6 +44,7 @@ const detailsCtrl = container.get<IDetailsController>("IDetailsController");
 const dashboardCtrl = container.get<IDoctorDashboardController>("IDoctorDashboardController");
 const payoutCtrl = container.get<IDoctorPayoutController>("IDoctorPayoutController");
 const transactionCtrl = container.get<IDoctorTransactionController>("IDoctorTransactionController");
+const aiInsightCtrl = container.get<IAiInsightController>("IAiInsightController");
 
 
 
@@ -197,6 +200,13 @@ doctorRoutes.get("/reportsStats",verifyAccessTokenMidleware("doctor"),(req,res)=
 doctorRoutes.get("/payoutsStats",verifyAccessTokenMidleware("doctor"),(req,res)=>dashboardCtrl.payoutsStats(req,res));
 
 doctorRoutes.get("/getRevenues",verifyAccessTokenMidleware("doctor"),(req,res)=>transactionCtrl.getRevenues(req,res));
+
+doctorRoutes.post(
+  "/health-insights",
+  verifyAccessTokenMidleware("doctor"),
+  aiInsightRateLimit,
+  (req, res, next) => aiInsightCtrl.generateDoctorConsultationInsight(req, res, next)
+);
 
 
 

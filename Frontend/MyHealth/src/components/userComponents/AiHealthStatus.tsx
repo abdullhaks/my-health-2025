@@ -1,4 +1,8 @@
-import { useState} from "react";
+export { default } from "./AiHealthInsights";
+
+/* Legacy implementation retained only for source-history context. The active
+ * route and this compatibility export both use AiHealthInsights, which renders
+ * model output as text rather than injecting it as HTML.
 import {
   FaHeartbeat,
   FaInfoCircle,
@@ -53,8 +57,24 @@ const AiHealthStatusGenerator = () => {
 
     Crucial Disclaimer: This information is for general knowledge and informational purposes only, and does not constitute medical advice. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read here.`;
 
+    // This legacy view remains type-checkable while the routed implementation uses structured input.
+    void prompt;
+
     try {
-      const generatedText = await checkHealthStatus(prompt);
+      const generatedText = await checkHealthStatus({
+        mode: "basic",
+        heightCm: Number(height),
+        weightKg: Number(weight),
+        age: Number(age),
+        gender:
+          gender === "Male"
+            ? "male"
+            : gender === "Female"
+            ? "female"
+            : "non-binary",
+        ...(sugar && { bloodSugar: sugar }),
+        ...(pressure && { bloodPressure: pressure }),
+      });
       setHealthStatus(generatedText.data);
     } catch (err) {
       console.error("Error generating health status:", err);
@@ -84,7 +104,7 @@ const AiHealthStatusGenerator = () => {
           /^\d+\.\s+[A-Z]/.test(trimmedSection) ||
           /^##\s+[A-Z]/.test(trimmedSection)
         ) {
-          const [heading, ...content] = trimmedSection.split(/:\s*/);
+          const [heading, ...content] = trimmedSection.split(/:\s* /);
           const headingText = heading.replace(/^\d+\.\s+|^##\s+/, "").trim();
 
           return (
@@ -110,12 +130,12 @@ const AiHealthStatusGenerator = () => {
                     if (!trimmedLine) return null;
 
                     const cleanLine = trimmedLine
-                      .replace(/^[•\-*]\s*/, "") // Remove bullet markers
+                      .replace(/^[•\-*]\s* /, "") // Remove bullet markers
                       .replace(
-                        /\*\*(.*?)\*\*/g,
+                        /\*\*(.*?)\*\* /g,
                         '<span class="font-bold">$1</span>'
                       ) // Handle bold
-                      .replace(/\*(.*?)\*/g, '<span class="italic">$1</span>'); // Handle italic
+                      .replace(/\*(.*?)\* /g, '<span class="italic">$1</span>'); // Handle italic
 
                     if (/^[•\-*]\s+/.test(trimmedLine)) {
                       return (
@@ -147,8 +167,8 @@ const AiHealthStatusGenerator = () => {
         }
 
         const cleanText = trimmedSection
-          .replace(/\*\*(.*?)\*\*/g, '<span class="font-bold">$1</span>')
-          .replace(/\*(.*?)\*/g, '<span class="italic">$1</span>');
+          .replace(/\*\*(.*?)\*\* /g, '<span class="font-bold">$1</span>')
+          .replace(/\*(.*?)\* /g, '<span class="italic">$1</span>');
         return (
           <p
             key={index}
@@ -163,7 +183,7 @@ const AiHealthStatusGenerator = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-4 sm:p-6 lg:p-8">
       <div className="max-w-5xl mx-auto">
-        {/* Header Section */}
+        {/* Header Section * /}
         <div className="text-center mb-8 sm:mb-12">
           <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full mb-4 sm:mb-6">
             <FaHeartbeat className="text-white text-2xl sm:text-3xl" />
@@ -177,9 +197,9 @@ const AiHealthStatusGenerator = () => {
           </p>
         </div>
 
-        {/* Main Content Card */}
+        {/* Main Content Card * /}
         <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl overflow-hidden">
-          {/* Disclaimer Section */}
+          {/* Disclaimer Section * /}
           <div className="bg-gradient-to-r from-amber-50 to-yellow-50 border-b border-yellow-200 p-4 sm:p-6">
             <div className="flex items-start gap-3">
               <FaExclamationTriangle className="text-amber-600 text-xl sm:text-2xl mt-1 flex-shrink-0" />
@@ -197,14 +217,14 @@ const AiHealthStatusGenerator = () => {
             </div>
           </div>
 
-          {/* Input Form */}
+          {/* Input Form * /}
           <div className="p-4 sm:p-6 lg:p-8">
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">
               Enter Your Health Details
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-10">
-              {/* Height Input */}
+              {/* Height Input * /}
               <div className="group">
                 <label
                   htmlFor="height"
@@ -229,7 +249,7 @@ const AiHealthStatusGenerator = () => {
                 </div>
               </div>
 
-              {/* Weight Input */}
+              {/* Weight Input * /}
               <div className="group">
                 <label
                   htmlFor="weight"
@@ -254,7 +274,7 @@ const AiHealthStatusGenerator = () => {
                 </div>
               </div>
 
-              {/* Age Input */}
+              {/* Age Input * /}
               <div className="group">
                 <label
                   htmlFor="age"
@@ -279,7 +299,7 @@ const AiHealthStatusGenerator = () => {
                 </div>
               </div>
 
-              {/* Gender Input */}
+              {/* Gender Input * /}
               <div className="group">
                 <label
                   htmlFor="gender"
@@ -304,7 +324,7 @@ const AiHealthStatusGenerator = () => {
                 </select>
               </div>
 
-              {/* Blood Sugar Input */}
+              {/* Blood Sugar Input * /}
               <div className="group">
                 <label
                   htmlFor="sugar"
@@ -328,7 +348,7 @@ const AiHealthStatusGenerator = () => {
                 </div>
               </div>
 
-              {/* Blood Pressure Input */}
+              {/* Blood Pressure Input * /}
               <div className="group">
                 <label
                   htmlFor="pressure"
@@ -353,7 +373,7 @@ const AiHealthStatusGenerator = () => {
               </div>
             </div>
 
-            {/* Generate Button */}
+            {/* Generate Button * /}
             <button
               onClick={generateHealthStatus}
               className="w-full sm:w-auto min-w-[200px] mx-auto block bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-4 px-8 rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-300 text-base sm:text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
@@ -374,7 +394,7 @@ const AiHealthStatusGenerator = () => {
           </div>
         </div>
 
-        {/* Error Display */}
+        {/* Error Display * /}
         {error && (
           <div className="mt-6 sm:mt-8 bg-red-50 border-l-4 border-red-400 rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-lg">
             <div className="flex items-start gap-3">
@@ -391,10 +411,10 @@ const AiHealthStatusGenerator = () => {
           </div>
         )}
 
-        {/* Health Status Results */}
+        {/* Health Status Results * /}
         {healthStatus && (
           <div className="mt-6 sm:mt-8 bg-white rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl overflow-hidden">
-            {/* Results Header */}
+            {/* Results Header * /}
             <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-4 sm:p-6 lg:p-8">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center">
@@ -411,13 +431,13 @@ const AiHealthStatusGenerator = () => {
               </div>
             </div>
 
-            {/* Results Content */}
+            {/* Results Content * /}
             <div className="p-4 sm:p-6 lg:p-8">
               <div className="prose max-w-none">
                 {formatHealthResponse(healthStatus)}
               </div>
 
-              {/* Bottom Disclaimer */}
+              {/* Bottom Disclaimer * /}
               <div className="mt-6 sm:mt-8 p-4 sm:p-6 bg-gray-50 rounded-xl sm:rounded-2xl border-l-4 border-gray-400">
                 <div className="flex items-start gap-3">
                   <FaInfoCircle className="text-gray-500 text-lg sm:text-xl mt-1 flex-shrink-0" />
@@ -443,3 +463,4 @@ const AiHealthStatusGenerator = () => {
 };
 
 export default AiHealthStatusGenerator;
+*/

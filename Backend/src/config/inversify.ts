@@ -40,8 +40,8 @@ import UserPrescriptionController from "../controllers/user/implementations/user
 import IUserPrescriptionController from "../controllers/user/interfaces/IUserPrescriptionController";
 import UserTransactionController from "../controllers/user/implementations/userTransactionController";
 import IUserTransactionController from "../controllers/user/interfaces/IUserTransactionController";
-import UserHealthStatusController from "../controllers/user/implementations/userHealthStatusController";
-import IUserHealthStatusController from "../controllers/user/interfaces/IUserHealthStatusController";
+import AiInsightController from "../controllers/common/implementations/aiInsightController";
+import IAiInsightController from "../controllers/common/interfaces/IAiInsightController";
 
 
 import AdminAuthController from "../controllers/admin/implementations/adminAuthController";
@@ -178,6 +178,8 @@ import DirectDocUploadS3Service from "../services/common/implementations/directD
 import IDirectDocUploadS3Service from "../services/common/interfaces/IDirectDocUploadS3Service";
 import NotificationService from "../services/common/implementations/notificationService";
 import INotificationServices from "../services/common/interfaces/INotificationService";
+import AiInsightService from "../services/common/implementations/aiInsightService";
+import IAiInsightService from "../services/common/interfaces/IAiInsightService";
 
 //.................................................................................
 
@@ -290,7 +292,7 @@ container.bind<IUserBlogController>("IUserBlogController").to(UserBlogController
 container.bind<IUserDashboardController>("IUserDashboardController").to(UserDashboardController);
 container.bind<IUserPrescriptionController>("IUserPrescriptionController").to(UserPrescriptionController);
 container.bind<IUserTransactionController>("IUserTransactionController").to(UserTransactionController);
-container.bind<IUserHealthStatusController>("IUserHealthStatusController").to(UserHealthStatusController);
+container.bind<IAiInsightController>("IAiInsightController").to(AiInsightController);
 
 
 container.bind<IAdminAuthController>("IAdminAuthController").to(AdminAuthController);
@@ -369,6 +371,7 @@ container.bind<IMessageService>("IMessageService").to(MessageService);
 container.bind<IDetailsService>("IDetailsService").to(DetailsService);
 container.bind<IDirectDocUploadS3Service>("IDirectDocUploadS3Service").to(DirectDocUploadS3Service);
 container.bind<INotificationServices>("INotificationServices").to(NotificationService);
+container.bind<IAiInsightService>("IAiInsightService").to(AiInsightService);
 
 
 //..............................................................................

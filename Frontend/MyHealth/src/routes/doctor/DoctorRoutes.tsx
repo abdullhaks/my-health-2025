@@ -28,6 +28,7 @@ const DoctorAdvertisementCreate = lazy(() => import ( "../../components/doctorCo
 const DoctorAdds = lazy(() => import ( "../../components/doctorComponents/DoctorAdvertisements"));
 const DoctorPayouts = lazy(() => import ( "../../components/doctorComponents/DoctorPayouts"));
 const DoctorRevenue = lazy(() => import ( "../../components/doctorComponents/DoctorRevenue"));
+const DoctorConsultationAssistant = lazy(() => import ( "../../components/doctorComponents/DoctorConsultationAssistant"));
 
 // import Profile from "../../components/DoctorComponents/DoctorProfile";
 // import DoctorRcoveryPassword from "../../pages/DoctorPages/DoctorRcoveryPassword";
@@ -67,6 +68,7 @@ const DoctorRoutes = () => {
           <Route path="advertisement-create" element={< DoctorAdvertisementCreate/>} />
           <Route path="payout" element={< DoctorPayouts/>} />
           <Route path="revenue" element={< DoctorRevenue/>} />
+          <Route path="health-insights" element={<DoctorConsultationAssistant />} />
           
           
 

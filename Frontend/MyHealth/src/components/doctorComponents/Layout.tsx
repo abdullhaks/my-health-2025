@@ -35,6 +35,7 @@ import { message } from "antd";
 import { getNotifications, logoutDoctor as logout  } from "../../api/doctor/doctorApi";
 import { FaMoneyBillTransfer } from "react-icons/fa6";
 import { MdAttachMoney } from "react-icons/md";
+import { FaNotesMedical } from "react-icons/fa6";
 
 interface Notification {
   _id: string;
@@ -380,6 +381,7 @@ const Layout: React.FC<DoctorLayoutProps> = ({ children }) => {
     },
     { name: "Revenue", path: "/doctor/revenue", icon: <FaMoneyBillTransfer /> },
     { name: "Payouts", path: "/doctor/payout", icon: <MdAttachMoney /> },
+    { name: "Consultation Assistant", path: "/doctor/health-insights", icon: <FaNotesMedical /> },
     { name: "My Profile", path: "/doctor/profile", icon: <FaUser /> },
   ];
 

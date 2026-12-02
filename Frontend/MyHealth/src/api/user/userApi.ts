@@ -14,6 +14,10 @@ import {
   walletPaymentData,
 } from "../../interfaces/stripe";
 import { transactionsFilter } from "../../interfaces/transaction";
+import {
+  HealthInsightResponse,
+  UserHealthInsightInput,
+} from "../../interfaces/aiInsight";
 
 export const signupUser = async (userData: userSignupData) => {
   try {
@@ -669,12 +673,11 @@ export const getTransactions = async (
 };
 
 
-export const checkHealthStatus = async (promptData:string) => {
-
-  console.log("prompt data in api is ", promptData);
-
+export const checkHealthStatus = async (
+  input: UserHealthInsightInput
+): Promise<HealthInsightResponse> => {
   try {
-    const response = await userInstance.post(ROUTES.user.healthStatus, {promtData:promptData});
+    const response = await userInstance.post(ROUTES.user.healthStatus, input);
     return response.data;
   } catch (error) {
     console.log("Error in get health status", error);

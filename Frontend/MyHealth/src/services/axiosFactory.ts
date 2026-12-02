@@ -10,11 +10,9 @@ import { logoutUser } from "../redux/slices/userSlices";
 import { logoutDoctor } from "../redux/slices/doctorSlices";
 import { logoutAdmin } from "../redux/slices/adminSlices";
 
-import {refreshToken as userRefreshToken, logoutUser as userLogout,} from "../api/user/userApi";
-
-import {refreshToken as doctorRefreshToken,logoutDoctor as doctorLogout,} from "../api/doctor/doctorApi";
-
-import {refreshToken as adminRefreshToken,logoutAdmin as adminLogout,} from "../api/admin/adminApi";
+import { logoutUser as userLogout } from "../api/user/userApi";
+import { logoutDoctor as doctorLogout } from "../api/doctor/doctorApi";
+import { logoutAdmin as adminLogout } from "../api/admin/adminApi";
 
 import toast from "react-hot-toast";
 import { HttpStatusCode } from "../utils/enum";
@@ -36,14 +34,12 @@ declare module "axios" {
 const apiUrl = import.meta.env.VITE_API_URL as string;
 
 
- //Helper to determine role from URL pathsdf
-
+// Helper to determine role from URL path
 const getRoleFromURL = (url?: string): "user" | "doctor" | "admin" | null => {
-  
   if (!url) return null;
-  if (url.includes("api/user")) return "user";
-  if (url.includes("api/doctor")) return "doctor";
-  if (url.includes("api/admin")) return "admin";
+  if (url.includes("/user")) return "user";
+  if (url.includes("/doctor")) return "doctor";
+  if (url.includes("/admin")) return "admin";
   return null;
 };
 
@@ -51,7 +47,6 @@ const getRoleFromURL = (url?: string): "user" | "doctor" | "admin" | null => {
  * Logout logic for each role
  */
 const handleLogout = async (role: string, error: AxiosError<ErrorResponse>) => {
-
   console.log(`Handling logout for ${role} due to error:`, error);
 
   switch (role) {
@@ -61,18 +56,14 @@ const handleLogout = async (role: string, error: AxiosError<ErrorResponse>) => {
       await userLogout();
       localStorage.removeItem("userEmail");
       window.location.href = "/";
-
       break;
     case "doctor":
-
-    console.log("Logging out doctor.....................................................///...............");
+      console.log("Logging out doctor...");
       store.dispatch(logoutDoctor());
       await persistor.purge();
       await doctorLogout();
       localStorage.removeItem("doctorEmail"); 
       window.location.href = "/";
-
-
       break;
     case "admin":
       store.dispatch(logoutAdmin());
@@ -80,46 +71,43 @@ const handleLogout = async (role: string, error: AxiosError<ErrorResponse>) => {
       localStorage.removeItem("adminEmail");
       await persistor.purge();
       window.location.href = "/admin/login";
-
       break;
   }
 
   toast.error(error.message || "Session expired. Please login again.");
 };
 
-/**
- * Token refresh per role
- */
-const handleTokenRefresh = async (
-  originalRequest: InternalAxiosRequestConfig,
-  role: "user" | "doctor" | "admin"
-) => {
-  try {
-    let response;
-
-    switch (role) {
-      case "user":
-        response = await userRefreshToken();
-        break;
-      case "doctor":
-        response = await doctorRefreshToken();
-        break;
-      case "admin":
-        response = await adminRefreshToken();
-        break;
-    }
-
-    console.log(`Token refreshed for ${role}:`, response);
-    return axios({ ...originalRequest, withCredentials: true });
-  } catch (err) {
-    await handleLogout(role, err as AxiosError<ErrorResponse>);
-    throw err;
-  }
+// Queue mechanism for handling concurrent 401 requests during token refresh
+let isRefreshing: Record<string, boolean> = {
+  user: false,
+  doctor: false,
+  admin: false,
 };
 
+let refreshSubscribers: Record<string, Array<() => void>> = {
+  user: [],
+  doctor: [],
+  admin: [],
+};
 
-  //Factory for role-based axios instances
- 
+const onTokenRefreshed = (role: "user" | "doctor" | "admin") => {
+  refreshSubscribers[role].forEach((callback) => callback());
+  refreshSubscribers[role] = [];
+};
+
+const addRefreshSubscriber = (role: "user" | "doctor" | "admin", callback: () => void) => {
+  refreshSubscribers[role].push(callback);
+};
+
+/**
+ * Direct token refresh call without triggering response interceptor loops
+ */
+const executeTokenRefresh = async (role: "user" | "doctor" | "admin") => {
+  const refreshEndpoint = `${apiUrl}/${role}/refreshToken`;
+  return axios.post(refreshEndpoint, {}, { withCredentials: true });
+};
+
+// Factory for role-based axios instances
 const createAxiosInstance = (): AxiosInstance => {
   const instance = axios.create({
     baseURL: apiUrl,
@@ -130,25 +118,54 @@ const createAxiosInstance = (): AxiosInstance => {
     (response: AxiosResponse) => response,
     async (error: AxiosError<ErrorResponse>) => {
       const originalRequest = error.config as InternalAxiosRequestConfig;
+      if (!originalRequest) return Promise.reject(error);
 
-      console.log("original request is ",originalRequest);
-      const role = getRoleFromURL(`${originalRequest?.baseURL}${originalRequest?.url}`);
+      const requestUrl = `${originalRequest.baseURL || ""}${originalRequest.url || ""}`;
+      const role = getRoleFromURL(requestUrl);
       if (!role) return Promise.reject(error);
+
+      // Never attempt to refresh if the refresh endpoint itself returned 401
+      if (originalRequest.url?.includes("/refreshToken")) {
+        await handleLogout(role, error);
+        return Promise.reject(error);
+      }
 
       if (
         error.response?.status === HttpStatusCode.UNAUTHORIZED &&
         !originalRequest.isRetry
       ) {
         originalRequest.isRetry = true;
-        console.log(`401 for ${role}. Attempting token refresh...`);
-        return handleTokenRefresh(originalRequest, role);
+
+        // If a refresh is already in flight for this role, wait in queue
+        if (isRefreshing[role]) {
+          return new Promise((resolve) => {
+            addRefreshSubscriber(role, () => {
+              resolve(instance(originalRequest));
+            });
+          });
+        }
+
+        isRefreshing[role] = true;
+
+        return new Promise(async (resolve, reject) => {
+          try {
+            console.log(`401 for ${role}. Attempting token refresh...`);
+            await executeTokenRefresh(role);
+            isRefreshing[role] = false;
+            onTokenRefreshed(role);
+            resolve(instance(originalRequest));
+          } catch (refreshErr) {
+            isRefreshing[role] = false;
+            refreshSubscribers[role] = [];
+            await handleLogout(role, error);
+            reject(refreshErr);
+          }
+        });
       } else if (originalRequest.isRetry) {
-
-        console.log(`retry.....Logging out...`);
+        console.log(`Retry failed. Logging out...`);
         await handleLogout(role, error);
-        return
+        return Promise.reject(error);
       } else if (error.response?.status === HttpStatusCode.FORBIDDEN) {
-
         console.log(`403 for ${role}. Logging out...`);
         await handleLogout(role, error);
       }
@@ -158,7 +175,6 @@ const createAxiosInstance = (): AxiosInstance => {
   );
 
   return instance;
-  
 };
 
 

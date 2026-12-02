@@ -96,6 +96,7 @@ export const ROUTES = {
     reportsStats:"/doctor/ReportsStats",
     payoutsStats:"/doctor/payoutsStats",
     getRevenues:"/doctor/getRevenues",
+    healthInsights: "/doctor/health-insights",
 
   },
 

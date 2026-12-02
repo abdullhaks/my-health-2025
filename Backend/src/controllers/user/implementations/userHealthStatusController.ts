@@ -3,7 +3,6 @@ import { Request, Response } from "express";
 import { HttpStatusCode } from "../../../utils/enum";
 import IUserHealthStatusController from "../interfaces/IUserHealthStatusController";
 import { MESSAGES } from "../../../utils/messages";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 
 @injectable()
 export default class UserHealthStatusController implements IUserHealthStatusController {
@@ -13,30 +12,8 @@ export default class UserHealthStatusController implements IUserHealthStatusCont
 
   async checkHealthStatus(req: Request, res: Response): Promise<void> {
     try {
-     
-        console.log("Request Body:", req.body);
-        let {promtData} = req.body;
-
-        console.log("promtData:", promtData);
-
-        let geminikey = process.env.GEMINI_API_KEY || "";
-
-        console.log("Gemini API Key:", geminikey);
-
-    const genAI = new GoogleGenerativeAI(geminikey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
-
-    const result = await model.generateContent(promtData);
-
-    console.log("Generation Result:", result);
-
-    const reply = result.response.text();
-
-    console.log("Generated Text:", reply);
-
-    res.status(HttpStatusCode.OK).json({
-        message: "Blogs fetched successfully",
-        data: reply,
+      res.status(HttpStatusCode.NOT_IMPLEMENTED).json({
+        message: "This controller has been replaced by the shared AI insight service.",
       });
     } catch (err) {
       console.error("Error health status checkup with AI:", err);

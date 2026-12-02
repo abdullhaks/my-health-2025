@@ -13,6 +13,17 @@ import { prescriptionData } from "../../interfaces/prescription";
 import { payoutDetails } from "../../interfaces/payout";
 import { sessionData } from "../../interfaces/session";
 import { payoutFilter } from "../../interfaces/payout";
+import {
+  DoctorConsultationInsightInput,
+  HealthInsightResponse,
+} from "../../interfaces/aiInsight";
+
+export const generateConsultationInsight = async (
+  input: DoctorConsultationInsightInput
+): Promise<HealthInsightResponse> => {
+  const response = await doctorInstance.post(ROUTES.doctor.healthInsights, input);
+  return response.data;
+};
 
 export const signupDoctor = async (doctorData: FormData) => {
   try {
