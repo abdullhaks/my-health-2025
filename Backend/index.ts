@@ -4,6 +4,7 @@ import { Server } from "socket.io";
 import { setupSocket } from "./src/middlewares/common/socket";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
+import dns from "node:dns";
 import userRoutes from "./src/routes/user/userRoutes";
 // import logger from "./src/utils/logs/logger";
 import connectDB from "./src/config/connectDB";
@@ -24,6 +25,17 @@ interface CustomError extends Error {
 const paymentCtrl = container.get<IPaymentController>("IPaymentController");
 
 dotenv.config();
+
+// MongoDB Atlas mongodb+srv URIs need SRV DNS lookups. This permits a public
+// resolver to be configured when a local network resolver refuses those lookups.
+const dnsServers = (process.env.DNS_SERVERS || "8.8.8.8,8.8.4.4")
+  .split(",")
+  .map((server) => server.trim())
+  .filter(Boolean);
+
+if (dnsServers.length > 0) {
+  dns.setServers(dnsServers);
+}
 
 const app = express();
 

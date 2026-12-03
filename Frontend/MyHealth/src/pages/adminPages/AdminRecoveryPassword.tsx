@@ -141,12 +141,12 @@ function AdminRecoveryPassword() {
             <div className="h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20 bg-blue-300 backdrop-blur-sm rounded-xl shadow-lg overflow-hidden border border-white/20">
               <img
                 src={applogoWhite}
-                alt="MyHealth Logo"
+                alt="My Health Care Live logo"
                 className="w-full h-full object-contain p-1"
               />
             </div>
             <span className="text-lg sm:text-xl md:text-2xl font-bold text-blue-300 drop-shadow-md">
-              MyHealth
+              MY HEALTH CARE LIVE
             </span>
           </div>
         </div>
@@ -184,7 +184,7 @@ function AdminRecoveryPassword() {
                   <div className="h-16 w-16 sm:h-20 sm:w-20 bg-gradient-to-br from-blue-300 to-blue-600 rounded-2xl shadow-lg overflow-hidden p-2">
                     <img
                       src={applogoWhite}
-                      alt="MyHealth Logo"
+                      alt="My Health Care Live logo"
                       className="w-full h-full object-contain"
                     />
                   </div>

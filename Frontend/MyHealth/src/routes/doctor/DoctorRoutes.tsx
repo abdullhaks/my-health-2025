@@ -28,7 +28,7 @@ const DoctorAdvertisementCreate = lazy(() => import ( "../../components/doctorCo
 const DoctorAdds = lazy(() => import ( "../../components/doctorComponents/DoctorAdvertisements"));
 const DoctorPayouts = lazy(() => import ( "../../components/doctorComponents/DoctorPayouts"));
 const DoctorRevenue = lazy(() => import ( "../../components/doctorComponents/DoctorRevenue"));
-const DoctorConsultationAssistant = lazy(() => import ( "../../components/doctorComponents/DoctorConsultationAssistant"));
+const DoctorConsultationAssistant = lazy(() => import ( "../../components/doctorComponents/PremiumDoctorConsultationAssistant"));
 
 // import Profile from "../../components/DoctorComponents/DoctorProfile";
 // import DoctorRcoveryPassword from "../../pages/DoctorPages/DoctorRcoveryPassword";

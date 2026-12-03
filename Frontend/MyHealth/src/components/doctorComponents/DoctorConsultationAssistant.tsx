@@ -41,7 +41,16 @@ const DoctorConsultationAssistant = () => {
 
     setLoading(true);
     try {
-      const response = await generateConsultationInsight(form);
+      const input: DoctorConsultationInsightInput = {
+        clinicalQuestion: form.clinicalQuestion.trim(),
+        ...(form.patientSummary?.trim() && { patientSummary: form.patientSummary.trim() }),
+        ...(form.presentingConcern?.trim() && { presentingConcern: form.presentingConcern.trim() }),
+        ...(form.relevantHistory?.trim() && { relevantHistory: form.relevantHistory.trim() }),
+        ...(form.examinationFindings?.trim() && { examinationFindings: form.examinationFindings.trim() }),
+        ...(form.investigations?.trim() && { investigations: form.investigations.trim() }),
+        ...(form.currentMedications?.trim() && { currentMedications: form.currentMedications.trim() }),
+      };
+      const response = await generateConsultationInsight(input);
       setResult(response.data);
     } catch (requestError) {
       setError(getErrorMessage(requestError));

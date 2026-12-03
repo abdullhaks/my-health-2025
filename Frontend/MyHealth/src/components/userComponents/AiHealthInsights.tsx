@@ -50,12 +50,23 @@ const AiHealthInsights = () => {
       return;
     }
 
+    const bloodSugar = form.bloodSugar?.trim();
+    const bloodPressure = form.bloodPressure?.trim();
+    const symptoms = form.symptoms?.trim();
+    const healthConditions = form.healthConditions?.trim();
+    const goal = form.goal?.trim();
+
     const input: UserHealthInsightInput = {
-      ...form,
+      mode: form.mode,
       heightCm: Number(form.heightCm),
       weightKg: Number(form.weightKg),
       age: Number(form.age),
       gender: form.gender,
+      ...(bloodSugar && { bloodSugar }),
+      ...(bloodPressure && { bloodPressure }),
+      ...(symptoms && { symptoms }),
+      ...(healthConditions && { healthConditions }),
+      ...(goal && { goal }),
     };
 
     setLoading(true);

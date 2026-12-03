@@ -341,7 +341,7 @@ const Layout: React.FC<NavbarProps> = ({ children }) => {
       icon: <BiSolidAnalyse />,
     },
     { name: "Chat", path: "/user/chat", icon: <FaComments /> },
-    { name: "MyHealth-Ai", path: "/user/ai", icon: <FaPodcast /> },
+    { name: "AI Health Insights", path: "/user/ai", icon: <FaPodcast /> },
     { name: "Blogs", path: "/user/blogs", icon: <FaBlog /> },
     {
       name: "Transactions",
@@ -422,7 +422,7 @@ const Layout: React.FC<NavbarProps> = ({ children }) => {
           <div className={`${collapsed ? "mx-auto" : "flex items-center"}`}>
             <img
               src={window.innerWidth < 768 ? appIconSm : applogoBlue}
-              alt="MyHealth"
+              alt="My Health Care Live"
               className="h-8 w-auto object-contain md:h-10"
             />
           </div>

@@ -9,7 +9,11 @@ import { HttpStatusCode } from "../../../utils/enum";
 import { createError } from "../../../middlewares/common/errorMiddleware";
 import IAiInsightController from "../interfaces/IAiInsightController";
 
-const optionalText = z.string().trim().min(1).max(500).optional();
+const optionalText = (maxLength: number) =>
+  z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    z.string().trim().min(1).max(maxLength).optional()
+  );
 
 const userHealthInsightSchema = z
   .object({
@@ -18,23 +22,23 @@ const userHealthInsightSchema = z
     weightKg: z.number().finite().min(2).max(650),
     age: z.number().int().min(0).max(125),
     gender: z.enum(["female", "male", "non-binary", "prefer-not-to-say"]),
-    bloodSugar: z.string().trim().min(1).max(50).optional(),
-    bloodPressure: z.string().trim().min(1).max(50).optional(),
-    symptoms: optionalText,
-    healthConditions: optionalText,
-    goal: optionalText,
+    bloodSugar: optionalText(50),
+    bloodPressure: optionalText(50),
+    symptoms: optionalText(500),
+    healthConditions: optionalText(500),
+    goal: optionalText(500),
   })
   .strict();
 
 const doctorConsultationInsightSchema = z
   .object({
     clinicalQuestion: z.string().trim().min(5).max(1000),
-    patientSummary: z.string().trim().min(1).max(1500).optional(),
-    presentingConcern: z.string().trim().min(1).max(1000).optional(),
-    relevantHistory: z.string().trim().min(1).max(1500).optional(),
-    examinationFindings: z.string().trim().min(1).max(1500).optional(),
-    investigations: z.string().trim().min(1).max(1500).optional(),
-    currentMedications: z.string().trim().min(1).max(1000).optional(),
+    patientSummary: optionalText(1500),
+    presentingConcern: optionalText(1000),
+    relevantHistory: optionalText(1500),
+    examinationFindings: optionalText(1500),
+    investigations: optionalText(1500),
+    currentMedications: optionalText(1000),
   })
   .strict();
 

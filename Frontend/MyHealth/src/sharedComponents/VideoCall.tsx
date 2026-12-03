@@ -7,6 +7,7 @@ import {AudioOutlined,AudioMutedOutlined,VideoCameraOutlined, VideoCameraFilled,
 import { io } from "socket.io-client";
 import { getPrescriptions,submitPrescription , getUser} from "../api/doctor/doctorApi";
 import { IUser } from "../interfaces/user";
+import DoctorConsultationAssistantPanel from "../components/doctorComponents/DoctorConsultationAssistantPanel";
 
 interface VideoCallProps {
   role: "doctor" | "user";
@@ -58,6 +59,7 @@ const VideoCall = ({ role }: VideoCallProps) => {
   const [/*callStarted*/, setCallStarted] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const [showPrescription, setShowPrescription] = useState(false);
+  const [showConsultationAssistant, setShowConsultationAssistant] = useState(false);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [prescriptions, setPrescriptions] = useState<Prescription[]>([]);
@@ -465,6 +467,16 @@ const VideoCall = ({ role }: VideoCallProps) => {
             />
           </Tooltip>
           {role === "doctor" && (
+            <Tooltip title={showConsultationAssistant ? "Hide consultation assistant" : "Open consultation assistant"}>
+              <Button
+                icon={<MedicineBoxOutlined />}
+                shape="circle"
+                onClick={() => setShowConsultationAssistant((value) => !value)}
+                className={`flex items-center justify-center ${showConsultationAssistant ? "!border-violet-500 !bg-violet-600 !text-white" : "bg-gray-100 hover:bg-violet-50"}`}
+              />
+            </Tooltip>
+          )}
+          {role === "doctor" && (
             <Tooltip title={showPrescription ? "Hide prescription" : "Show prescription"}>
               <Button 
                 icon={<SnippetsOutlined />} 
@@ -588,6 +600,8 @@ const VideoCall = ({ role }: VideoCallProps) => {
           </div>
         )}
       </div>
+
+      {role === "doctor" && showConsultationAssistant && <DoctorConsultationAssistantPanel onClose={() => setShowConsultationAssistant(false)} />}
 
       {/* Prescription Modal */}
       {role === "doctor" && (

@@ -19,7 +19,6 @@ import {
   CreditCard,
   Activity,
   Stethoscope,
-  BarChart3,
   MapPin,
   Phone,
   Mail,
@@ -140,22 +139,22 @@ const LandingPage = () => {
             <div className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 bg-white rounded-lg shadow-md overflow-hidden">
               <img
                 src={appLogo}
-                alt="MyHealth Logo"
+                alt="My Health Care Live logo"
                 className="w-full h-full object-contain"
               />
             </div>
             <span className="text-lg sm:text-xl font-bold text-gray-800">
-              MyHealth
+              MY HEALTH CARE LIVE
             </span>
           </motion.div>
 
-          <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
-            {["Services", "Features", "Our Mission", "Contact"].map(
+          <div className="hidden lg:flex items-center space-x-3 xl:space-x-5">
+            {["Services", "Features", "About Us", "Our Commitment", "Contact"].map(
               (item, index) => (
                 <motion.a
                   key={item}
                   href={`#${item.toLowerCase().replace(" ", "-")}`}
-                  className="text-sm lg:text-base text-gray-700 hover:text-blue-600 transition-colors font-medium"
+                  className="text-sm text-gray-700 hover:text-blue-600 transition-colors font-medium whitespace-nowrap"
                   whileHover={{ scale: 1.05 }}
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -180,7 +179,7 @@ const LandingPage = () => {
                 aria-expanded={isDropdownOpen}
                 aria-haspopup="true"
               >
-                Get Started
+                Sign in
               </motion.button>
               <AnimatePresence>
                 {isDropdownOpen && (
@@ -196,14 +195,14 @@ const LandingPage = () => {
                       variants={dropdownItemVariants}
                       onClick={() => handleNavigation("doctor")}
                     >
-                      As Doctor
+                      Healthcare Professional Portal
                     </motion.button>
                     <motion.button
                       className="w-full text-left px-4 py-2 sm:py-3 text-sm sm:text-base text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
                       variants={dropdownItemVariants}
                       onClick={() => handleNavigation("user")}
                     >
-                      As User
+                      Member Care Portal
                     </motion.button>
                   </motion.div>
                 )}
@@ -212,7 +211,7 @@ const LandingPage = () => {
           </div>
 
           <motion.button
-            className="md:hidden p-2"
+            className="lg:hidden p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             whileTap={{ scale: 0.95 }}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
@@ -247,7 +246,7 @@ const LandingPage = () => {
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
-              className="md:hidden bg-white border-t border-blue-100 shadow-md"
+            className="lg:hidden bg-white border-t border-blue-100 shadow-md"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -259,7 +258,7 @@ const LandingPage = () => {
                 initial="hidden"
                 animate="visible"
               >
-                {["Services", "Features", "Our Mission", "Contact"].map(
+                {["Services", "Features", "About Us", "Our Commitment", "Contact"].map(
                   (item, index) => (
                     <motion.a
                       key={index}
@@ -283,7 +282,7 @@ const LandingPage = () => {
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
                   >
-                    Get Started
+                    Sign in
                   </motion.button>
                   <AnimatePresence>
                     {isDropdownOpen && (
@@ -299,14 +298,14 @@ const LandingPage = () => {
                           variants={dropdownItemVariants}
                           onClick={() => handleNavigation("doctor")}
                         >
-                          As Doctor
+                          Healthcare Professional Portal
                         </motion.button>
                         <motion.button
                           className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
                           variants={dropdownItemVariants}
                           onClick={() => handleNavigation("user")}
                         >
-                          As User
+                          Member Care Portal
                         </motion.button>
                       </motion.div>
                     )}
@@ -397,18 +396,26 @@ const LandingPage = () => {
                 <div className="h-12 w-32 sm:h-18 sm:w-48 md:h-24 md:w-64 bg-white rounded-lg shadow-md overflow-hidden">
                   <img
                     src={appLogo}
-                    alt="MyHealth Logo"
+                    alt="My Health Care Live logo"
                     className="w-full h-full object-contain"
                   />
                 </div>
               </motion.div>
               <motion.span
-                className="text-gray-800 text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
+                className="block text-blue-700 text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-wide mb-3"
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 0.45, ease: "easeOut" }}
+              >
+                MY HEALTH CARE LIVE
+              </motion.span>
+              <motion.span
+                className="block text-gray-800 text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
               >
-                Your Modern Healthcare Community
+                Your Personal Health Care Companion
               </motion.span>
             </motion.h1>
 
@@ -419,11 +426,10 @@ const LandingPage = () => {
             >
               <p className="text-base sm:text-lg md:text-xl text-gray-600 mb-6 sm:mb-8 leading-relaxed max-w-3xl mx-auto">
                 <span className="font-semibold text-blue-700">
-                  "Connecting People, Doctors, and Health—All in One Place."
+                  "Connecting People, Healthcare Professionals and Technology for a Healthier Tomorrow."
                 </span>
                 <br />
-                Your one-stop digital health platform for consultations, health
-                monitoring, medical reports, and community care.
+                Digital Healthcare · Artificial Intelligence · Integrated Health Management
               </p>
             </motion.div>
 
@@ -441,9 +447,9 @@ const LandingPage = () => {
                   y: -2,
                 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => navigate("/doctor/signup")}
+                onClick={() => navigate("/doctor/login")}
               >
-                Get Start As Doctor
+                Healthcare Professional Portal
                 <motion.div
                   className="ml-2 sm:ml-3"
                   animate={{ x: [0, 5, 0] }}
@@ -463,14 +469,179 @@ const LandingPage = () => {
                 onClick={() => navigate("/user/login")}
               >
                 <Video className="mr-2 sm:mr-3 h-5 w-5 sm:h-6 sm:w-6" />
-                Book My Appointment
+                Access Care & Book a Consultation
               </motion.button>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Why Choose MyHealth */}
+      {/* About Us Section */}
+      <section
+        id="about-us"
+        className="py-14 sm:py-20 md:py-24 relative overflow-hidden bg-white"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_20%,rgba(20,184,166,0.12),transparent_26%),radial-gradient(circle_at_88%_78%,rgba(37,99,235,0.12),transparent_28%)]" />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-10 lg:gap-16 items-center max-w-6xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65 }}
+              className="relative max-w-md mx-auto lg:mx-0"
+            >
+              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-blue-200/70 via-teal-100/60 to-indigo-100/70 blur-2xl" />
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-slate-100 p-2 shadow-[0_24px_65px_-24px_rgba(15,23,42,0.35)]">
+                <img
+                  src="/HERO2.jpg"
+                  alt="Dr. Muhammed KS"
+                  className="aspect-square w-full object-cover rounded-[1.3rem]"
+                />
+                <div className="absolute inset-x-6 bottom-6 rounded-2xl border border-white/50 bg-slate-950/75 px-4 py-3 backdrop-blur-md">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-200">
+                    The idea behind
+                  </p>
+                  <p className="mt-1 text-base font-semibold text-white">
+                    MY HEALTH CARE LIVE
+                  </p>
+                </div>
+              </div>
+              <p className="mt-4 text-center text-sm font-medium text-slate-600">
+                Dr. Muhammed KS
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">
+                <Heart className="h-4 w-4" />
+                About Us
+              </div>
+              <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+                Built on a vision for accessible, connected healthcare.
+              </h2>
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600">
+                MY HEALTH CARE LIVE grew from a belief that people should be able
+                to understand, manage, and access healthcare more easily through
+                thoughtful technology and trusted professional support.
+              </p>
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600">
+                The idea was initiated by <strong className="font-semibold text-slate-800">Dr. Muhammed KS</strong>,
+                whose work across preventive healthcare, research, and health
+                product development helped shape an early vision for more
+                accessible digital care.
+              </p>
+
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {[
+                  { icon: Activity, label: "Preventive care", detail: "Health awareness and early guidance" },
+                  { icon: Users, label: "Connected access", detail: "People and professionals, brought closer" },
+                  { icon: BookOpen, label: "Shared knowledge", detail: "Research, learning, and collaboration" },
+                ].map((value) => (
+                  <div
+                    key={value.label}
+                    className="rounded-2xl border border-slate-100 bg-white/90 p-4 shadow-sm"
+                  >
+                    <value.icon className="h-5 w-5 text-blue-600" />
+                    <p className="mt-3 text-sm font-bold text-slate-800">{value.label}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-500">{value.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-7 rounded-2xl border-l-4 border-teal-500 bg-teal-50 px-5 py-4 text-sm sm:text-base leading-relaxed text-teal-950">
+                From early healthcare and research initiatives to today’s
+                integrated digital platform, the focus remains the same: make
+                healthcare more inclusive, informed, and available to more people.
+              </div>
+            </motion.div>
+          </div>
+
+          <motion.div
+            className="mt-14 sm:mt-20 max-w-6xl mx-auto"
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65 }}
+          >
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600">
+                Milestones
+              </p>
+              <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">
+                A journey toward more accessible healthcare
+              </h3>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
+                The earlier initiatives that informed the purpose of MY HEALTH CARE LIVE.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-4 md:grid-cols-5 md:gap-0">
+              {[
+                {
+                  year: "2016",
+                  title: "Accessible care vision",
+                  description: "Established Racil Health Care with a focus on making healthcare more accessible and effective.",
+                  icon: Heart,
+                },
+                {
+                  year: "2017",
+                  title: "Healthcare research",
+                  description: "Established Racil Research Centre for Health Care to support research into illness and human health.",
+                  icon: BookOpen,
+                },
+                {
+                  year: "2019",
+                  title: "Digital health access",
+                  description: "Initiated free digital healthcare services during the COVID-19 lockdown to make consultations more accessible.",
+                  icon: Activity,
+                },
+                {
+                  year: "2020",
+                  title: "Knowledge sharing",
+                  description: "Launched the My Health Guide initiative as a space for sharing healthcare knowledge, research, and professional ideas.",
+                  icon: Users,
+                },
+                {
+                  year: "2021",
+                  title: "Research community",
+                  description: "Founded the Modern Homeopathy Organization to encourage research, learning, and knowledge sharing.",
+                  icon: Award,
+                },
+              ].map((milestone, index) => (
+                <div key={milestone.year} className="relative md:px-3">
+                  {index < 4 && (
+                    <div className="hidden md:block absolute top-7 left-[58%] right-[-42%] h-px bg-gradient-to-r from-blue-200 to-teal-200" />
+                  )}
+                  <div className="relative h-full rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-2xl font-bold tracking-tight text-blue-700">
+                        {milestone.year}
+                      </span>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-white shadow-sm">
+                        <milestone.icon className="h-5 w-5" />
+                      </div>
+                    </div>
+                    <h4 className="mt-5 text-base font-bold text-slate-800">
+                      {milestone.title}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {milestone.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Why Choose My Health Care Live */}
       <section
         id="features"
         className="py-12 sm:py-16 md:py-20 relative overflow-hidden"
@@ -505,14 +676,11 @@ const LandingPage = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">
-              Why Choose MyHealth?
+              Why MY HEALTH CARE LIVE?
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              A{" "}
-              <span className="font-semibold text-blue-600">
-                safe, reliable, and modern healthcare ecosystem
-              </span>{" "}
-              designed for individuals, doctors, and communities.
+              An integrated platform for accessible healthcare, AI-assisted guidance,
+              and connected health management.
             </p>
           </motion.div>
 
@@ -631,98 +799,97 @@ const LandingPage = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">
-              Our Core Services
+              Core Services &amp; Platform Features
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive healthcare solutions designed to meet all your
-              medical needs
+              Integrated digital healthcare services for connected, preventive,
+              and personalised health management.
             </p>
           </motion.div>
 
           <div className="space-y-8 sm:space-y-12 max-w-7xl mx-auto">
             {[
               {
-                icon: Stethoscope,
-                title: "Online & Offline Doctor Consultations",
-                desc: "Book appointments with trusted doctors near you or consult instantly via secure video calls. Access to specialist doctors across various medical fields.",
+                icon: Activity,
+                title: "AI-Powered Health Monitoring & Personalised Guidance",
+                desc: "Track essential wellness information and receive AI-assisted guidance designed to support preventive and personalised health management.",
                 features: [
-                  "Instant video consultations",
-                  "Local doctor booking",
-                  "Specialist access",
-                  "Flexible scheduling",
+                  "Personalised health insights",
+                  "Wellness trend monitoring",
+                  "Preventive guidance",
+                  "Health status check-ins",
                 ],
                 color: "from-blue-500 to-blue-600",
               },
               {
-                icon: BarChart3,
-                title:
-                  "AI-Powered Health Reports & Free Health Status Monitoring",
-                desc: "Submit your basic health data (sugar, BP, cholesterol, etc.) and get smart insights about your health status with personalized recommendations and periodic assessments.",
+                icon: Stethoscope,
+                title: "Integrated Online Doctor Consultations",
+                desc: "Connect with healthcare professionals through secure appointments, video consultations, and integrated follow-up care.",
                 features: [
-                  "Smart health analysis",
-                  "Trend monitoring",
-                  "Personalized insights",
-                  "Risk assessment",
+                  "Secure video consultations",
+                  "Healthcare professional access",
+                  "Flexible scheduling",
+                  "Connected follow-up",
                 ],
                 color: "from-green-500 to-green-600",
               },
               {
                 icon: FileText,
-                title: "Expert Health Report Analysis",
-                desc: "Upload lab tests or reports and get professional analysis and personalized advice from qualified medical professionals.",
+                title: "AI-Assisted Medical Report Analysis",
+                desc: "Upload medical reports for structured analysis and prepare clearer questions for your healthcare professional.",
                 features: [
-                  "Professional analysis",
-                  "Detailed insights",
-                  "Personalized advice",
-                  "Quick turnaround",
+                  "Structured report review",
+                  "AI-assisted insights",
+                  "Professional follow-up",
+                  "Clearer next steps",
                 ],
                 color: "from-purple-500 to-purple-600",
               },
               {
-                icon: Newspaper,
-                title: "Health News, Blogs & Free General Health Tips",
-                desc: "Stay updated with verified healthcare news and insightful blogs from medical professionals. Get valuable health tips and general awareness regularly.",
+                icon: Shield,
+                title: "Digital Health Records & Personal Health Management",
+                desc: "Keep your healthcare journey organised with accessible records, prescriptions, appointments, and personal health information.",
                 features: [
-                  "Latest health news",
-                  "Expert blogs",
-                  "Health tips",
-                  "Medical insights",
+                  "Personal health records",
+                  "Prescription history",
+                  "Appointment management",
+                  "Integrated health view",
                 ],
                 color: "from-orange-500 to-orange-600",
               },
               {
-                icon: BookOpen,
-                title: "Free Journal Publications Platform",
-                desc: "A free platform for doctors & researchers to publish medical journals and share knowledge with the healthcare community.",
+                icon: ShoppingCart,
+                title: "Premium Digital Health & Wellness Store",
+                desc: "Discover a curated selection of quality health and wellness products that support everyday wellbeing.",
                 features: [
-                  "Free publishing",
-                  "Peer review",
-                  "Global reach",
-                  "Knowledge sharing",
+                  "Curated wellness products",
+                  "Quality-first selection",
+                  "Convenient ordering",
+                  "Integrated platform experience",
                 ],
                 color: "from-pink-500 to-pink-600",
               },
               {
-                icon: ShoppingCart,
-                title: "High-Quality Healthcare Products Store",
-                desc: "A curated store offering only the best quality healthcare products, medications, and wellness items for users.",
+                icon: BookOpen,
+                title: "Healthcare Research & Scientific Publishing",
+                desc: "A knowledge-sharing space for healthcare professionals and researchers to publish, learn, and collaborate.",
                 features: [
-                  "Quality assured",
-                  "Curated selection",
-                  "Easy ordering",
-                  "Fast delivery",
+                  "Scientific publishing",
+                  "Research discovery",
+                  "Professional knowledge sharing",
+                  "Healthcare community",
                 ],
                 color: "from-indigo-500 to-indigo-600",
               },
               {
                 icon: Globe,
-                title: "Healthcare Centers Advertisement Platform",
-                desc: "A dedicated space for healthcare centers to advertise their services to a targeted audience and connect with patients.",
+                title: "Healthcare for All – Social Responsibility Initiative",
+                desc: "We work toward more affordable, inclusive, and accessible digital healthcare for people and communities.",
                 features: [
-                  "Targeted advertising",
-                  "Center promotion",
-                  "Patient connection",
-                  "Service visibility",
+                  "Accessible healthcare",
+                  "Inclusive health support",
+                  "Community wellbeing",
+                  "Affordable digital access",
                 ],
                 color: "from-teal-500 to-teal-600",
               },
@@ -833,9 +1000,9 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Our Mission Section */}
+      {/* Our Commitment Section */}
       <section
-        id="our-mission"
+        id="our-commitment"
         className="py-12 sm:py-16 md:py-20 relative overflow-hidden"
       >
         <div className="absolute inset-0 bg-gradient-to-br from-white via-blue-50 to-gray-50 opacity-50">
@@ -872,15 +1039,12 @@ const LandingPage = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">
-              Our Mission
+              Our Commitment
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              To{" "}
-              <span className="font-semibold text-blue-600">
-                revolutionize healthcare
-              </span>{" "}
-              by making it accessible, efficient, and community-driven through
-              innovative technology.
+              Accessible healthcare for everyone through technology-driven health
+              management, AI-assisted innovation, integrated medical systems, and
+              preventive, personalised care.
             </p>
           </motion.div>
 
@@ -894,26 +1058,26 @@ const LandingPage = () => {
             {[
               {
                 icon: Heart,
-                title: "Patient-Centric Care",
-                desc: "Empowering patients with tools and knowledge to take control of their health.",
+                title: "Accessible Healthcare for Everyone",
+                desc: "Inclusive digital health support built around people and communities.",
                 color: "from-blue-500 to-blue-600",
               },
               {
                 icon: Users,
-                title: "Community Engagement",
-                desc: "Building a supportive healthcare community for patients and professionals.",
+                title: "Integrated Health Management",
+                desc: "Connecting people, healthcare professionals, and health information in one system.",
                 color: "from-green-500 to-green-600",
               },
               {
                 icon: Zap,
-                title: "Innovative Technology",
-                desc: "Leveraging AI and secure platforms to enhance healthcare delivery.",
+                title: "AI-Assisted Healthcare Innovation",
+                desc: "Using responsible technology to make health guidance and workflows clearer.",
                 color: "from-purple-500 to-purple-600",
               },
               {
                 icon: Award,
-                title: "Quality Assurance",
-                desc: "Ensuring the highest standards in medical services and products.",
+                title: "Scientific Research & Knowledge Sharing",
+                desc: "Supporting research, publishing, and a more informed healthcare community.",
                 color: "from-orange-500 to-orange-600",
               },
             ].map((item, index) => (
@@ -992,7 +1156,7 @@ const LandingPage = () => {
                 name: "Dr. Sarah Johnson",
                 role: "Cardiologist",
                 quote:
-                  "MyHealth has transformed how I connect with my patients. The platform's secure video consultations and report analysis tools are game-changers.",
+                  "MY HEALTH CARE LIVE has transformed how I connect with my patients. The platform's secure video consultations and report analysis tools are game-changers.",
                 rating: 5,
               },
               {
@@ -1006,7 +1170,7 @@ const LandingPage = () => {
                 name: "Dr. Priya Sharma",
                 role: "General Practitioner",
                 quote:
-                  "Publishing my research on MyHealth's journal platform has been seamless. It's a fantastic way to share knowledge with the global medical community.",
+                  "Publishing my research on MY HEALTH CARE LIVE's journal platform has been seamless. It's a fantastic way to share knowledge with the global medical community.",
                 rating: 5,
               },
             ].map((testimonial, index) => (
@@ -1116,7 +1280,7 @@ const LandingPage = () => {
                 <div className="flex items-center">
                   <Mail className="h-5 w-5 sm:h-6 sm:w-6 text-blue-600 mr-2 sm:mr-3" />
                   <span className="text-sm sm:text-base">
-                    support@myhealth.com
+                    support@myhealthcarelive.com
                   </span>
                 </div>
               </div>
@@ -1174,15 +1338,15 @@ const LandingPage = () => {
                 <div className="h-8 w-8 sm:h-10 sm:w-10 bg-white rounded-lg shadow-md overflow-hidden">
                   <img
                     src={appLogo}
-                    alt="MyHealth Logo"
+                    alt="My Health Care Live logo"
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <span className="text-base sm:text-lg font-bold">MyHealth</span>
+                <span className="text-base sm:text-lg font-bold">MY HEALTH CARE LIVE</span>
               </div>
               <p className="text-xs sm:text-sm text-gray-200 line-clamp-3">
-                Your modern healthcare community, connecting patients, doctors,
-                and wellness.
+                Your personal health care companion—connecting people, healthcare
+                professionals, and technology for a healthier tomorrow.
               </p>
             </motion.div>
 
@@ -1191,7 +1355,7 @@ const LandingPage = () => {
                 Quick Links
               </h4>
               <ul className="space-y-2">
-                {["Services", "Features", "Our Mission", "Contact"].map(
+                {["Services", "Features", "About Us", "Our Commitment", "Contact"].map(
                   (item) => (
                     <li key={item}>
                       <a
@@ -1256,7 +1420,7 @@ const LandingPage = () => {
                 <li className="flex items-center">
                   <Mail className="h-4 w-4 sm:h-5 sm:w-5 mr-2" />
                   <span className="text-xs sm:text-sm">
-                    support@myhealth.com
+                    support@myhealthcarelive.com
                   </span>
                 </li>
               </ul>
@@ -1271,7 +1435,7 @@ const LandingPage = () => {
             viewport={{ once: true }}
           >
             <p className="text-xs sm:text-sm">
-              &copy; {new Date().getFullYear()} MyHealth. All rights reserved.
+              &copy; {new Date().getFullYear()} MY HEALTH CARE LIVE. All rights reserved.
             </p>
           </motion.div>
         </div>

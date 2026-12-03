@@ -38,7 +38,7 @@ const PaymentSuccess = () => {
         );
 
         toast.success(
-          "Subscription verified! Explore MyHealth premium features."
+          "Subscription verified! Explore MY HEALTH CARE LIVE premium features."
         );
         setTimeout(() => {
           setLoading(false);
@@ -79,7 +79,7 @@ const PaymentSuccess = () => {
           verifying ? "opacity-60 cursor-not-allowed" : ""
         }`}
       >
-        {verifying ? "Verifying..." : "Verify and Explore MyHealth"}
+        {verifying ? "Verifying..." : "Verify and Explore MY HEALTH CARE LIVE"}
       </button>
     </div>
   );

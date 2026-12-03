@@ -381,7 +381,7 @@ const Layout: React.FC<DoctorLayoutProps> = ({ children }) => {
     },
     { name: "Revenue", path: "/doctor/revenue", icon: <FaMoneyBillTransfer /> },
     { name: "Payouts", path: "/doctor/payout", icon: <MdAttachMoney /> },
-    { name: "Consultation Assistant", path: "/doctor/health-insights", icon: <FaNotesMedical /> },
+    { name: "AI Consultation", path: "/doctor/health-insights", icon: <FaNotesMedical /> },
     { name: "My Profile", path: "/doctor/profile", icon: <FaUser /> },
   ];
 
@@ -472,7 +472,7 @@ const Layout: React.FC<DoctorLayoutProps> = ({ children }) => {
           <div className={`${collapsed ? "mx-auto" : "flex items-center"}`}>
             <img
               src={window.innerWidth < 768 ? appIconSm : applogoBlue}
-              alt="MyHealth"
+              alt="My Health Care Live"
               className="h-8 w-auto object-contain md:h-10"
             />
             {!collapsed && (

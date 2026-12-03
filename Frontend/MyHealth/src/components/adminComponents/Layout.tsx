@@ -164,7 +164,7 @@ const AdminLayout: React.FC<NavbarProps> = ({ children }) => {
           <div className="flex items-center">
             <img
               src={mobileOpen || collapsed ? appIconSm : applogoBlue}
-              alt="MyHealth Logo"
+              alt="My Health Care Live logo"
               className="h-8 w-auto object-contain sm:h-10"
             />
             {!collapsed && (

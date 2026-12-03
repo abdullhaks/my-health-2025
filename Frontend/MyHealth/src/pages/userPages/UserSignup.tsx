@@ -175,12 +175,12 @@ const handleSubmit = async (e: React.FormEvent) => {
             <div className="h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16 bg-blue-300 backdrop-blur-sm rounded-lg shadow-md overflow-hidden border border-white/20">
               <img
                 src={applogoWhite}
-                alt="MyHealth Logo"
+                alt="My Health Care Live logo"
                 className="w-full h-full object-contain p-1"
               />
             </div>
             <span className="text-base sm:text-lg md:text-xl font-bold text-blue-300 drop-shadow-md">
-              MyHealth
+              MY HEALTH CARE LIVE
             </span>
           </div>
         </div>
@@ -201,7 +201,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 />
                 <div className="text-center mt-4 sm:mt-6">
                   <h3 className="text-lg sm:text-xl xl:text-2xl font-bold text-gray-700 mb-2">
-                    Join MyHealth
+                    Join MY HEALTH CARE LIVE
                   </h3>
                   <p className="text-sm sm:text-base xl:text-base text-gray-600 leading-relaxed">
                     Create an account to connect with healthcare professionals
@@ -219,7 +219,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <div className="h-14 w-14 sm:h-16 sm:w-16 bg-gradient-to-br from-blue-300 to-blue-600 rounded-xl shadow-lg overflow-hidden p-2">
                     <img
                       src={applogoWhite}
-                      alt="MyHealth Logo"
+                      alt="My Health Care Live logo"
                       className="w-full h-full object-contain"
                     />
                   </div>

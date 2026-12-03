@@ -107,7 +107,7 @@ const UserPrescriptionDetails = () => {
     doc.setFontSize(18);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(41, 128, 185);
-    doc.text("MyHealth App", pageWidth - margin, y + 5, { align: "right" });
+    doc.text("MY HEALTH CARE LIVE", pageWidth - margin, y + 5, { align: "right" });
 
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
@@ -406,12 +406,12 @@ const UserPrescriptionDetails = () => {
                 <div className="flex items-center gap-3 sm:gap-4">
                   <img
                     src={appLogoblue}
-                    alt="MyHealth App"
+                    alt="My Health Care Live"
                     className="h-12 sm:h-14 lg:h-16 object-contain bg-white p-2 rounded-lg shadow-md"
                   />
                   <div>
                     <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold">
-                      MyHealth App
+                      MY HEALTH CARE LIVE
                     </h1>
                     <p className="text-blue-100 text-sm sm:text-base">
                       Digital Healthcare Solutions

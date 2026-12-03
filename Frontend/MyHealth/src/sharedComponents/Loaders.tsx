@@ -11,7 +11,7 @@ const Loader: React.FC = () => {
           <div className="absolute w-full h-full animate-float flex items-center justify-center">
             <img
               src={appLogo}
-              alt="MyHealth"
+              alt="My Health Care Live"
               className="w-20 h-20 object-contain" // Adjusted size to fit within container
             />
           </div>
@@ -35,7 +35,7 @@ const Loader: React.FC = () => {
 
         {/* Animated text (optional, commented out as in your original code) */}
         {/* <div className="text-center">
-          <h3 className="text-blue-600 font-bold text-xl mb-2 animate-fade-in-out">Welcome to My Health</h3>
+          <h3 className="text-blue-600 font-bold text-xl mb-2 animate-fade-in-out">Welcome to MY HEALTH CARE LIVE</h3>
           <p className="text-gray-600 animate-fade-in-out" style={{ animationDelay: '0.5s' }}>
             Your healthcare community awaits
           </p>
