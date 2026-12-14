@@ -97,6 +97,44 @@ export const resendDoctorOtp = async (email: string) => {
   }
 };
 
+export const forgotDoctorPassword = async (email: string) => {
+  try {
+    const response = await doctorInstance.post(ROUTES.doctor.forgotPassword, {
+      email,
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error requesting doctor forgot password:", error);
+    throw error;
+  }
+};
+
+export const verifyDoctorResetToken = async (token: string) => {
+  try {
+    const response = await doctorInstance.get(ROUTES.doctor.verifyResetToken, {
+      params: { token },
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error verifying doctor reset token:", error);
+    throw error;
+  }
+};
+
+export const resetDoctorPassword = async (data: {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}) => {
+  try {
+    const response = await doctorInstance.post(ROUTES.doctor.resetPassword, data);
+    return response.data;
+  } catch (error) {
+    console.error("Error resetting doctor password:", error);
+    throw error;
+  }
+};
+
 export const refreshToken = async () => {
   try {
     const response = await doctorInstance.post(ROUTES.doctor.refreshToken);

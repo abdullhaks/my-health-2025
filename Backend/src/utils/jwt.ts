@@ -41,3 +41,63 @@ export const verifyAccessToken = (token: string): JwtPayload | null => {
     return null;
   }
 };
+
+export const generateDoctorPasswordResetToken = (data: {
+  id: string;
+  email: string;
+  pwdHash: string;
+}): string => {
+  const secret = process.env.PASSWORD_RESET_SECRET || ACCESS_TOKEN_SECRET;
+  return jwt.sign(
+    {
+      id: data.id,
+      email: data.email,
+      role: "doctor",
+      purpose: "doctor-password-reset",
+      pwdHash: data.pwdHash,
+    },
+    secret,
+    { expiresIn: "3h" }
+  );
+};
+
+export const verifyDoctorPasswordResetToken = (
+  token: string
+): (JwtPayload & {
+  id: string;
+  email: string;
+  role: string;
+  purpose: string;
+  pwdHash: string;
+}) | null => {
+  try {
+    const secret = process.env.PASSWORD_RESET_SECRET || ACCESS_TOKEN_SECRET;
+    const decoded = jwt.verify(token, secret) as JwtPayload & {
+      id?: string;
+      email?: string;
+      role?: string;
+      purpose?: string;
+      pwdHash?: string;
+    };
+
+    if (
+      decoded.role !== "doctor" ||
+      decoded.purpose !== "doctor-password-reset" ||
+      !decoded.id ||
+      !decoded.email ||
+      !decoded.pwdHash
+    ) {
+      return null;
+    }
+
+    return decoded as JwtPayload & {
+      id: string;
+      email: string;
+      role: string;
+      purpose: string;
+      pwdHash: string;
+    };
+  } catch {
+    return null;
+  }
+};

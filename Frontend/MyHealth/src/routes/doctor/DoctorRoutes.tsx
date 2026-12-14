@@ -8,8 +8,8 @@ import DoctorPaymentCancelled from "../../components/doctorComponents/DoctorPaym
 const DoctorLogin = lazy(() => import ( "../../pages/doctorPages/DoctorLogin"));
 const DoctorSignup = lazy(() => import ( "../../pages/doctorPages/DoctorSignup"));
 const DoctorOtpVerification = lazy(() => import ( "../../pages/doctorPages/DoctorOtpVerification"));
-// const DoctorForgetPassword = lazy(() => import ( "../../pages/DoctorPages/DoctorForgetPassword"));
-// const DoctorResetPassword = lazy(() => import ( "../../pages/DoctorPages/DoctorResetPassword"));
+const DoctorForgetPassword = lazy(() => import ( "../../pages/doctorPages/DoctorForgetPassword"));
+const DoctorResetPassword = lazy(() => import ( "../../pages/doctorPages/DoctorResetPassword"));
 const DoctorMain = lazy(() => import ( "../../pages/doctorPages/DoctorMain"));
 const Dashboard = lazy(() => import ( "../../components/doctorComponents/DoctorDashboard"));
 const PaymentSuccess = lazy(() => import ( "../../components/doctorComponents/DoctorPaymentSuccess"));
@@ -41,12 +41,10 @@ const DoctorRoutes = () => {
       <Route element={<PublicRoute />}>
         <Route path="/login" element={<DoctorLogin />} />
         <Route path="/signup" element={<DoctorSignup />} />
-        {/* <Route path="/forgetPassword" element={<UserForgetPassword />} /> */}
-        {/* <Route path="/recoverPassword" element={<UserRcoveryPassword/> } /> */}
+        <Route path="/forgetPassword" element={<DoctorForgetPassword />} />
         <Route path="/otp" element={<DoctorOtpVerification />} />
-        {/* <Route path="/resetPassword" element={<UserResetPassword />} /> */}
-        {/* <Route path="/google-success" element={<GoogleSuccess />} /> */}
       </Route>
+      <Route path="/resetPassword" element={<DoctorResetPassword />} />
 
       {/* Protected Routes */}
       <Route element={<PrivateRoute />}>

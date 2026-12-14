@@ -250,6 +250,92 @@ async doctorSignup(req: Request, res: Response): Promise<void> {
     }
   }
 
+  async forgotPassword(req: Request, res: Response): Promise<void> {
+    try {
+      const email =
+        typeof req.body?.email === "string"
+          ? req.body.email
+          : typeof req.query?.email === "string"
+            ? req.query.email
+            : "";
+
+      const originHeader =
+        typeof req.headers.origin === "string" ? req.headers.origin : undefined;
+
+      const result = await this._doctorAuthService.forgotPassword(
+        email,
+        originHeader
+      );
+      res.status(HttpStatusCode.OK).json(result);
+    } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        res.status(error.status).json({
+          message: error.message,
+          code: error.code || null,
+        });
+        return;
+      }
+
+      console.error("Doctor forgotPassword error:", error);
+      res
+        .status(HttpStatusCode.INTERNAL_SERVER_ERROR)
+        .json({ message: MESSAGES.server.serverError });
+    }
+  }
+
+  async verifyResetToken(req: Request, res: Response): Promise<void> {
+    try {
+      const token =
+        typeof req.query?.token === "string" ? req.query.token : "";
+
+      const result = await this._doctorAuthService.verifyResetToken(token);
+      res.status(HttpStatusCode.OK).json(result);
+    } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        res.status(error.status).json({
+          message: error.message,
+          code: error.code || null,
+        });
+        return;
+      }
+
+      console.error("Doctor verifyResetToken error:", error);
+      res
+        .status(HttpStatusCode.INTERNAL_SERVER_ERROR)
+        .json({ message: MESSAGES.server.serverError });
+    }
+  }
+
+  async resetPassword(req: Request, res: Response): Promise<void> {
+    try {
+      const { token, newPassword, confirmPassword } = req.body || {};
+      const originHeader =
+        typeof req.headers.origin === "string" ? req.headers.origin : undefined;
+
+      const result = await this._doctorAuthService.resetPassword(
+        token,
+        newPassword,
+        confirmPassword,
+        originHeader
+      );
+
+      res.status(HttpStatusCode.OK).json(result);
+    } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        res.status(error.status).json({
+          message: error.message,
+          code: error.code || null,
+        });
+        return;
+      }
+
+      console.error("Doctor resetPassword error:", error);
+      res
+        .status(HttpStatusCode.INTERNAL_SERVER_ERROR)
+        .json({ message: MESSAGES.server.serverError });
+    }
+  }
+
   // async getRefreshToken(
   //   req: Request,
   //   res: Response

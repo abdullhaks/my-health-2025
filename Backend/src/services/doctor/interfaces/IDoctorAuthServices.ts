@@ -53,4 +53,31 @@ export default interface IDoctorAuthService {
   ): Promise<{ message: string; doctor: IDoctor; }>;
   verifyOtp(email: string, otp: string): Promise<{ message: string }>;
   resentOtp(email: string): Promise<{ message: string }>;
+  forgotPassword(
+    email: string,
+    clientOrigin?: string
+  ): Promise<{
+    message: string;
+    email: string;
+    resetLink: string;
+    expiresAt: string;
+    mailData: any;
+  }>;
+  verifyResetToken(token: string): Promise<{
+    valid: boolean;
+    email: string;
+    fullName: string;
+    expiresAt: string;
+  }>;
+  resetPassword(
+    token: string,
+    newPassword: string,
+    confirmPassword: string,
+    clientOrigin?: string
+  ): Promise<{
+    success: boolean;
+    message: string;
+    email: string;
+    mailData: any;
+  }>;
 }

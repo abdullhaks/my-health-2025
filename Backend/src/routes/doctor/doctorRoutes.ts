@@ -71,6 +71,12 @@ doctorRoutes.post("/verifyOtp", (req, res,next) => authCtrl.verifyOtp(req, res,n
 
 doctorRoutes.get("/resentOtp", (req, res,next) => authCtrl.resentOtp(req, res,next));
 
+doctorRoutes.post("/forgotPassword", (req, res) => authCtrl.forgotPassword(req, res));
+
+doctorRoutes.get("/verifyResetToken", (req, res) => authCtrl.verifyResetToken(req, res));
+
+doctorRoutes.post("/resetPassword", (req, res) => authCtrl.resetPassword(req, res));
+
 doctorRoutes.patch("/updateProfile/:id",verifyAccessTokenMidleware("doctor"),( req,res)=>profileCtrl.updateProfile(req,res));
 
 doctorRoutes.patch(

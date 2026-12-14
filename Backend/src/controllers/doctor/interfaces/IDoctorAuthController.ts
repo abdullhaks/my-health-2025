@@ -11,4 +11,7 @@ export default interface IDoctorAuthController {
   doctorSignup(req: Request, res: Response, next: NextFunction): Promise<void>;
   verifyOtp(req: Request, res: Response, next: NextFunction): Promise<void>;
   resentOtp(req: Request, res: Response, next: NextFunction): Promise<void>;
+  forgotPassword(req: Request, res: Response): Promise<void>;
+  verifyResetToken(req: Request, res: Response): Promise<void>;
+  resetPassword(req: Request, res: Response): Promise<void>;
 }

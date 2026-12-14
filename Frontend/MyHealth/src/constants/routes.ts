@@ -56,6 +56,9 @@ export const ROUTES = {
     login: "/doctor/login",
     verifyOtp: "/doctor/verifyOtp",
     resentOtp: "/doctor/resentOtp",
+    forgotPassword: "/doctor/forgotPassword",
+    verifyResetToken: "/doctor/verifyResetToken",
+    resetPassword: "/doctor/resetPassword",
     refreshToken: "/doctor/refreshToken",
     logout: "/doctor/logout",
     stripe: {

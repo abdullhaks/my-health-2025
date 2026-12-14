@@ -334,7 +334,7 @@ function DoctorLogin() {
                   </div>
 
                   {/* Error Message and Forgot Password */}
-                  {/* <div className="flex flex-col items-end space-y-2">
+                  <div className="flex flex-col items-end space-y-2">
                     {reason && (
                       <p className="text-sm text-red-600 w-full text-center">
                         {reason}
@@ -347,7 +347,7 @@ function DoctorLogin() {
                     >
                       Forgot password?
                     </button>
-                  </div> */}
+                  </div>
 
                   {/* Login Button */}
                   <div className="pt-2">

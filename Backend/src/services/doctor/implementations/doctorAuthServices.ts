@@ -13,9 +13,13 @@ import OtpModel from "../../../models/otp";
 import RecoveryPasswordModel from "../../../models/recoveryPassword";
 import { generateOtpMail } from "../../../utils/generateOtpMail";
 import dotenv from "dotenv";
+import crypto from "crypto";
+import { z } from "zod";
 import {
   generateAccessToken,
+  generateDoctorPasswordResetToken,
   generateRefreshToken,
+  verifyDoctorPasswordResetToken,
   verifyRefreshToken,
 } from "../../../utils/jwt";
 import { generateRecoveryPasswordMail } from "../../../utils/generateRecoveyPassword";
@@ -462,5 +466,263 @@ async resentOtp(email: string): Promise<{ message: string, mailData: any }> {
 
 
     return { accessToken };
+  }
+
+  private _resolveClientBaseUrl(clientOrigin?: string): string {
+    const allowedOrigins = [
+      process.env.CLIENT_URL,
+      "https://www.myhealthcarelive.in",
+      "https://myhealthcarelive.in",
+      "https://myhealth.abdullhakalamban.online",
+      "https://www.myhealth.abdullhakalamban.online",
+      "https://my-health-2025.vercel.app",
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+    ]
+      .filter(Boolean)
+      .map((origin) => String(origin).replace(/\/+$/, ""));
+
+    const normalizedOrigin = clientOrigin
+      ? clientOrigin.replace(/\/+$/, "")
+      : "";
+
+    if (normalizedOrigin && allowedOrigins.includes(normalizedOrigin)) {
+      return normalizedOrigin;
+    }
+
+    return (
+      (process.env.CLIENT_URL || "https://www.myhealthcarelive.in").replace(
+        /\/+$/,
+        ""
+      )
+    );
+  }
+
+  private _buildPasswordFingerprint(passwordHash: string): string {
+    return crypto
+      .createHash("sha256")
+      .update(passwordHash)
+      .digest("hex")
+      .slice(0, 16);
+  }
+
+  async forgotPassword(
+    email: string,
+    clientOrigin?: string
+  ): Promise<{
+    message: string;
+    email: string;
+    resetLink: string;
+    expiresAt: string;
+    mailData: any;
+  }> {
+    const trimmedEmail = (email || "").trim();
+    const emailValidation = z.string().email("Invalid email address").safeParse(trimmedEmail);
+    if (!emailValidation.success) {
+      throw new HttpException(
+        HttpStatusCode.BAD_REQUEST,
+        "Please provide a valid email address"
+      );
+    }
+
+    const doctor = await this._doctorRepository.findByEmail(trimmedEmail);
+    if (!doctor) {
+      throw new HttpException(
+        HttpStatusCode.NOT_FOUND,
+        "No doctor account found with this email address"
+      );
+    }
+
+    const pwdHash = this._buildPasswordFingerprint(doctor.password);
+    const token = generateDoctorPasswordResetToken({
+      id: doctor._id.toString(),
+      email: doctor.email,
+      pwdHash,
+    });
+
+    const baseUrl = this._resolveClientBaseUrl(clientOrigin);
+    const resetLink = `${baseUrl}/doctor/resetPassword?token=${encodeURIComponent(
+      token
+    )}&email=${encodeURIComponent(doctor.email)}`;
+
+    const requestedAt = new Date();
+    const expiresAtDate = new Date(requestedAt.getTime() + 3 * 60 * 60 * 1000);
+    const requestedAtText = requestedAt.toUTCString();
+    const expiresAtText = expiresAtDate.toUTCString();
+
+    const mailData = {
+      app: "My Health Care Live",
+      logo: "https://myhealth-app-storage.s3.ap-south-1.amazonaws.com/app-images/applogoblue.png",
+      heading: "Doctor Password Reset Request - My Health Care Live",
+      email: doctor.email,
+      mainMsg: `Hello Dr. ${doctor.fullName}, we received a password reset request for your Doctor account on My Health Care Live (${doctor.email}) at ${requestedAtText}. Open the magic link below to set a new password (valid for 3 hours, until ${expiresAtText}):`,
+      cred: resetLink,
+      secMsg: `Platform: My Health Care Live (${baseUrl}) | Account: ${doctor.email} | Request Time: ${requestedAtText} | Link Validity: 3 hours (expires ${expiresAtText}). If you did not request this password reset, please ignore this email.`,
+      date: requestedAt.toLocaleDateString(),
+    };
+
+    return {
+      message: "Password reset magic link generated successfully",
+      email: doctor.email,
+      resetLink,
+      expiresAt: expiresAtDate.toISOString(),
+      mailData,
+    };
+  }
+
+  async verifyResetToken(token: string): Promise<{
+    valid: boolean;
+    email: string;
+    fullName: string;
+    expiresAt: string;
+  }> {
+    if (!token || typeof token !== "string") {
+      throw new HttpException(
+        HttpStatusCode.BAD_REQUEST,
+        "Password reset token is required"
+      );
+    }
+
+    const decoded = verifyDoctorPasswordResetToken(token);
+    if (!decoded) {
+      throw new HttpException(
+        HttpStatusCode.BAD_REQUEST,
+        "This password reset link is invalid or has expired."
+      );
+    }
+
+    const doctor = await this._doctorRepository.findByEmail(decoded.email);
+    if (!doctor) {
+      throw new HttpException(
+        HttpStatusCode.NOT_FOUND,
+        "Doctor account not found."
+      );
+    }
+
+    const currentFingerprint = this._buildPasswordFingerprint(doctor.password);
+    if (decoded.pwdHash !== currentFingerprint) {
+      throw new HttpException(
+        HttpStatusCode.BAD_REQUEST,
+        "This password reset link has already been used or is no longer valid."
+      );
+    }
+
+    return {
+      valid: true,
+      email: doctor.email,
+      fullName: doctor.fullName,
+      expiresAt: decoded.exp
+        ? new Date(decoded.exp * 1000).toISOString()
+        : "",
+    };
+  }
+
+  async resetPassword(
+    token: string,
+    newPassword: string,
+    confirmPassword: string,
+    clientOrigin?: string
+  ): Promise<{
+    success: boolean;
+    message: string;
+    email: string;
+    mailData: any;
+  }> {
+    if (!token || typeof token !== "string") {
+      throw new HttpException(
+        HttpStatusCode.BAD_REQUEST,
+        "Password reset token is required"
+      );
+    }
+
+    const passwordSchema = z
+      .object({
+        newPassword: z
+          .string()
+          .min(8, "Password must be at least 8 characters")
+          .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+          .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+          .regex(/\d/, "Password must contain at least one digit")
+          .regex(
+            /[@$!%*?&#]/,
+            "Password must include at least one special character"
+          ),
+        confirmPassword: z.string(),
+      })
+      .refine((data) => data.newPassword === data.confirmPassword, {
+        message: "Passwords do not match",
+        path: ["confirmPassword"],
+      });
+
+    const parsed = passwordSchema.safeParse({ newPassword, confirmPassword });
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0]?.message || "Invalid password";
+      throw new HttpException(HttpStatusCode.BAD_REQUEST, firstIssue);
+    }
+
+    const decoded = verifyDoctorPasswordResetToken(token);
+    if (!decoded) {
+      throw new HttpException(
+        HttpStatusCode.BAD_REQUEST,
+        "This password reset link is invalid or has expired."
+      );
+    }
+
+    const doctor = await this._doctorRepository.findByEmail(decoded.email);
+    if (!doctor) {
+      throw new HttpException(
+        HttpStatusCode.NOT_FOUND,
+        "Doctor account not found."
+      );
+    }
+
+    const currentFingerprint = this._buildPasswordFingerprint(doctor.password);
+    if (decoded.pwdHash !== currentFingerprint) {
+      throw new HttpException(
+        HttpStatusCode.BAD_REQUEST,
+        "This password reset link has already been used or is no longer valid."
+      );
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(parsed.data.newPassword, salt);
+
+    const updatedDoctor = await this._doctorRepository.update(
+      doctor._id.toString(),
+      {
+        password: hashedPassword,
+        updatedAt: new Date(),
+      }
+    );
+
+    if (!updatedDoctor) {
+      throw new HttpException(
+        HttpStatusCode.INTERNAL_SERVER_ERROR,
+        "Failed to update password. Please try again."
+      );
+    }
+
+    const baseUrl = this._resolveClientBaseUrl(clientOrigin);
+    const loginUrl = `${baseUrl}/doctor/login`;
+    const changedAt = new Date();
+    const changedAtText = changedAt.toUTCString();
+
+    const mailData = {
+      app: "My Health Care Live",
+      logo: "https://myhealth-app-storage.s3.ap-south-1.amazonaws.com/app-images/applogoblue.png",
+      heading: "Password Changed Successfully - My Health Care Live",
+      email: doctor.email,
+      mainMsg: `Hello Dr. ${doctor.fullName}, your password for your My Health Care Live Doctor account (${doctor.email}) was successfully updated on ${changedAtText}.`,
+      cred: `Password Changed Successfully — Sign in at ${loginUrl}`,
+      secMsg: `Platform: My Health Care Live (${baseUrl}) | Account: ${doctor.email} | Changed At: ${changedAtText}. If you did not perform this password change, please contact My Health Care Live support immediately.`,
+      date: changedAt.toLocaleDateString(),
+    };
+
+    return {
+      success: true,
+      message: "Password changed successfully",
+      email: doctor.email,
+      mailData,
+    };
   }
 }
